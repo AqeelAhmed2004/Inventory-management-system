@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dynamic Input Boxes</title>
+</head>
+<body>
+
+<h2>Enter Items</h2>
+
+<div id="input-container">
+    <input type="text" placeholder="Enter item">
+</div>
+
+<script>
+const container = document.getElementById("input-container");
+
+container.addEventListener("input", function(e) {
+
+    const inputs = container.querySelectorAll("input");
+    const lastInput = inputs[inputs.length - 1];
+
+    // If the last input has text, create a new one
+    if (lastInput.value.trim() !== "") {
+        const newInput = document.createElement("input");
+        newInput.type = "text";
+        newInput.placeholder = "Enter item";
+
+        container.appendChild(document.createElement("br"));
+        container.appendChild(newInput);
+    }
+});
+</script>
+
+</body>
+</html>
