@@ -4,10 +4,18 @@
         <title>Inventory Product Form</title>
     </head>
     <body>
+    <div class = "hero">
+            <div class="content">
+            <h1>Inventory Management System</h1>
+            <p>The Inventory Management System is developed for shop owners to efficiently manage inventory
+                data, gain valuable business insights, and drive business growth.
+</p>
+            </div>
+    </div>
         <form action="/form"  method="post">
         <div id="container">
         <div class="row">
-            <label>Porduct 1:</label>
+            <label>Porduct 1 :</label>
             <input  type = "text" name = "p1" placeholder="Enter Product ...">
             <input type = "number" name = "n1">
             <button type="button" id="btn1">+</button>
@@ -15,6 +23,7 @@
         </div>
         <button type="submit">submit</button>
         </form>
+
           <script src="{{ url_for('static', filename='script.js') }}" defer></script>
     </body>
 </html>

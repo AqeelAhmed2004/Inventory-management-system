@@ -11,7 +11,7 @@ function add(){
     newDiv.className = "row";
 
     newDiv.innerHTML = `
-                        <label>Product ${count}</label>
+                        <label>Product ${count} :</label>
                         <input type = "text" id="p${count}" placeholder="Enter Product">
                         <input type="number" id = "n${count}">
                         <button type="button" id="btn${count}">+</button>
