@@ -9,10 +9,14 @@ function add(){
 
     const newDiv = document.createElement("div");
     newDiv.className = "row";
-
+    let options = `<option value="">Select Option</option>`
+    products.forEach(product => 
+        {options = options + `<option value = ${product[0]}>${product[1]}</option>`});
     newDiv.innerHTML = `
                         <label>Product ${count} :</label>
-                        <input type = "text" id="p${count}" placeholder="Enter Product">
+                        <select name="product_name">
+                           ${options}
+                        </select>
                         <input type="number" id = "n${count}">
                         <button type="button" id="btn${count}">+</button>
                         `;

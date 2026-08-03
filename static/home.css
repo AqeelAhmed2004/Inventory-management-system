@@ -1,0 +1,22 @@
+.hero{
+    height:100vh;
+    background-image:url("images/1.jpg");
+    background-size: cover;
+    background-position:center;
+    animation : inventory 10s infinite;
+}
+    @keyframes inventory 
+    {
+        0%,25%{
+            background-image:url("images/1.jpg");
+        }
+        26%,50%{
+            background-image:url("images/2.jpg");
+        }
+        51%,75%{
+            background-image:url("images/3.jpg");
+        }
+        76%,100%{
+            background-image:url("images/4.jpg")
+        }
+    }

@@ -13,9 +13,11 @@ if db.is_connected():
     print("database connect successfully")
 curser = db.cursor()
 
+curser.execute("Select product_id, product_name from product;")
+products = curser.fetchall()
 
 @app.route("/")
 def home():
-    return render_template("home.html")
+    return render_template("home.html", products=products)
 
 app.run(debug=True)

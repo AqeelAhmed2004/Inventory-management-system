@@ -2,28 +2,36 @@
 <html>
     <head>
         <title>Inventory Product Form</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
     </head>
     <body>
     <div class = "hero">
             <div class="content">
             <h1>Inventory Management System</h1>
             <p>The Inventory Management System is developed for shop owners to efficiently manage inventory
-                data, gain valuable business insights, and drive business growth.
-</p>
+                data, gain valuable business insights, and drive business growth.</p>
+            <a href="#container">Create Bill</a>
             </div>
     </div>
         <form action="/form"  method="post">
         <div id="container">
         <div class="row">
             <label>Porduct 1 :</label>
-            <input  type = "text" name = "p1" placeholder="Enter Product ...">
-            <input type = "number" name = "n1">
+            <select name="product_name">
+                <option name="">Select Option</option>
+                {%for product in products%}
+                <option name= {{product[0]}}>{{product[1]}}</option>
+                {%endfor%}
+            </select>
+            <input type = "number" name = "n1" min="1">
             <button type="button" id="btn1">+</button>
         </div>
         </div>
         <button type="submit">submit</button>
         </form>
-
+         <script>
+            const products = {{ products | tojson }};
+         </script>
           <script src="{{ url_for('static', filename='script.js') }}" defer></script>
     </body>
 </html>
