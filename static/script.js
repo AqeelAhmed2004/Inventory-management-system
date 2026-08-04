@@ -17,8 +17,8 @@ function add(){
                         <select name="product_name">
                            ${options}
                         </select>
-                        <input type="number" id = "n${count}">
-                        <button type="button" id="btn${count}">+</button>
+                        <input type="number" id = "n${count}" min="1" required>
+                        <button type="button" class="btn" id="btn${count}">+</button>
                         `;
     container.appendChild(newDiv);
     document.getElementById(`btn${count}`).addEventListener("click", add);

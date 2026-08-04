@@ -14,6 +14,8 @@
             </div>
     </div>
         <form action="/form"  method="post">
+    <fieldset>
+        <legend>Product Form</legend>
         <div id="container">
         <div class="row">
             <label>Porduct 1 :</label>
@@ -23,12 +25,22 @@
                 <option name= {{product[0]}}>{{product[1]}}</option>
                 {%endfor%}
             </select>
-            <input type = "number" name = "n1" min="1">
-            <button type="button" id="btn1">+</button>
+            <input type = "number" name = "n1" min="1" required>
+            <button type="button" class="btn" id="btn1">+</button>
         </div>
         </div>
-        <button type="submit">submit</button>
+        <button type="submit" class="submit">submit</button>
         </form>
+    </fieldset>
+    <footer>
+        <nav>
+            <p>Navigate to Other Sections of the Application</p>
+            <div class="navigate">
+                <a href="">Dashboard</a>
+                <a href="">Product Entry</a>
+            </div>
+        </nav>
+    </footer>
          <script>
             const products = {{ products | tojson }};
          </script>
