@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<header>
+    <title>Dashboard</title>
+    <link href="{{url_for("static", filename="Dashboard.css")}}">
+</header>
+<body>
+    <div class="heading">
+        <h1>Dashboard</h1>
+        <p>Provide Basic Insights About Product</p>
+    </div>
+    <div class="left">
+        <div class ="table">
+            <div class="product-table">
+                <table>
+                    <tr>
+                        <th>Product ID</th>
+                        <th>Product Name</th>
+                        <th>Product Category</th>
+                        <th>Product Price</th>
+                        <th>Product Quantity</th>
+                    </tr>
+                    {% for product in table%}
+                    <tr>
+                        <td>{{product[0]}}</td>
+                        <td>{{product[1]}}</td>
+                        <td>{{product[2]}}</td>
+                        <td>{{product[3]}}</td>
+                        <td>{{product[4]}}</td>
+                    </tr>
+                {%endfor%}
+                </table>
+            </div>
+            <div class = "sales-table">
+            </div>
+        <div>
+        <div class="right">
+            <div class="graph">
+                <div class ="graph1">
+                </div>
+                <div class="graph2">
+                </div>
+            </div>
+            <h3>Information boxes</h3>
+            <div class = grid>
+                <div class = "right-grid">
+                </div>
+                <div class="left-grid">
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

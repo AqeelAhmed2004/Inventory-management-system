@@ -17,7 +17,7 @@ function add(){
                         <select name="product_name">
                            ${options}
                         </select>
-                        <input type="number" id = "n${count}" min="1" required>
+                        <input type="number" name = "quantity" id = "n${count}" min="1" required>
                         <button type="button" class="btn" id="btn${count}">+</button>
                         `;
     container.appendChild(newDiv);
