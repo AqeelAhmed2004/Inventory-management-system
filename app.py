@@ -29,10 +29,15 @@ def update_db(id, quantity):
     query = "update inventory set product_quantity=product_quantity-%s where product_id = %s"
     curser.execute(query, (quantity, id))
     db.commit()
-def name_price(id):
-    query = "Select product_name, product_price from product where id = %s"
-    result = curser.execute(query, (id))
+def name_price_fun(id):
+    query = "Select product_name, product_price from product where product_id = %s"
+    curser.execute(query, (id,))
+    result = curser.fetchone()
     return result
+def khata():
+    curser.execute("select name from khata_table;")
+    khata_name_list = curser.fetchall()
+    return khata_name_list
 
 # Routes
 @app.route("/")
@@ -48,29 +53,28 @@ def Dashboard():
 @app.route("/form", methods = ["POST"])
 def form():
     products = request.form.getlist("product_name")
-    quantity = request.form.getlist("quantity")
+    quantity = request.form.getlist("quantity") #it return strings not integer in list
     id_quantity = list(zip(products, quantity))
-    print(id_quantity)
-    for product in id_quantity:
-        update_db(product[0], product[1])
     
     Bill_table = []
     for product in id_quantity:
         id = product[0]
         quantity = product[1]
-        name_price = name_price(id)
+        name_price = name_price_fun(id)
         product_name, product_price = name_price
         Bill_table.append({
             "id" : id,
             "name" : product_name,
             "price": product_price,
             "quantity" : quantity,
-            "total_price" : quantity * product_price 
+            "total_price" : int(quantity) * product_price 
         })
         total_bill_price = 0
         for product_detail in Bill_table:
-            total_bill_price = total_bill_price + product_detail["total_price"]
-            
-    return render_template("bill.html", table = Bill_table, total_bill = total_bill_price)
+            total_bill_price = total_bill_price + int(product_detail["total_price"])
+        
+        khata_name = khata()
+        
+    return render_template("bill.html", table = Bill_table, total_bill = total_bill_price, khata_name = khata_name)
 app.run(debug=True)
 
