@@ -1,0 +1,142 @@
+.header{
+    display: flex;
+    background-color: rgb(230, 230, 250);
+    color :  rgb(48, 25, 52);
+    text-align: center;
+    justify-content: center; /* Centers content horizontally */
+    align-items: center;
+    margin-bottom: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 20px;
+}
+.header img{
+    width:60px;
+    height: 60px;
+    margin-top:10px;
+}
+
+.table{
+    text-align: center;
+    margin-left:350px;
+    margin-bottom: 20px;
+}
+table{
+    border:2px solid rgb(48, 25, 52);
+    background-color: rgb(48, 25, 52);
+    text-align: center;
+}
+tr{
+    background-color: rgb(230, 230, 250);
+    border:2px solid rgb(48, 25, 52);
+    text-align: center;
+    padding: 10px;
+}
+th{
+    background-color: rgb(230, 230, 250);
+    border:2px solid rgb(48, 25, 52);
+    text-align: center;
+    padding: 10px;
+}
+td{
+    background-color: rgb(230, 230, 250);
+    border:2px solid rgb(48, 25, 52);
+    text-align: center;
+    padding: 10px;
+}
+.total_bill{
+    border : 2px solid whitesmoke;
+    text-align: center;
+    background-color: rgb(48, 25, 52);
+    color: rgb(230, 230, 250);
+    margin-left: 750px;
+    margin-right: 375px;
+    margin-bottom: 50px;
+
+}
+.total_bill h2{
+    font-size: large;
+    font-family: Arial, Helvetica, sans-serif;
+}
+.btn{
+    display: flex;
+    margin-bottom:40px;
+}
+a{
+    border : 2px solid black;
+    border-radius: 20px;
+    padding : 15px;
+    text-decoration: none;
+    width : 140px;
+    background-color: rgb(48, 25, 52);
+    color: rgb(230, 230, 250);
+    margin-left : 350px;
+    font-weight: 700;
+    font-family: Arial, Helvetica, sans-serif;
+}
+a:hover{
+    background-color: rgb(128, 0, 128);
+    color: rgb(230, 230, 250);
+}
+
+.khata_btn{
+    border : 2px solid black;
+    border-radius: 20px;
+    padding : 15px;
+    width: 175px;
+    background-color: rgb(48, 25, 52);
+    color: rgb(230, 230, 250);
+    margin-left: 200px;
+    font-weight: 700;
+    font-family: Arial, Helvetica, sans-serif;
+
+}
+.khata_btn:hover{
+    background-color: rgb(128, 0, 128);
+    color: rgb(230, 230, 250);
+}
+.fieldset{
+    background-color: rgb(230, 230, 250);
+    padding:50px;
+    margin-right:200px;
+    margin-left: 200px;
+}
+legend{
+    font-size: 50px;
+    color: rgb(230, 230, 250);
+    background-color: rgb(128, 0, 128);
+    border:2px solid rgb(48, 25, 52);
+    border-radius: 50px;
+    padding: 20px;
+}
+form{
+    background-color: rgb(48, 25, 52);
+    color: rgb(230, 230, 250);
+    padding:40px;
+    text-align: center;
+    font-size: 20px;
+    border-radius: 20px;
+}
+input{
+    margin-bottom: 10px;
+    width: 200px;
+    padding: 2px;
+    border-radius: 5px;
+}
+select{
+    margin-bottom: 10px;
+    width: 200px;
+    padding: 2px;
+    border-radius: 5px;
+}
+.submit{
+    background-color: rgb(128, 0, 128);
+    color: rgb(230, 230, 250);
+    padding: 10px;
+    border-radius: 20px;
+    width : 100px;
+    margin:10px;
+}
+.submit:hover{
+    background-color: rgb(230, 230, 250);
+    color : rgb(48, 25, 52);
+}

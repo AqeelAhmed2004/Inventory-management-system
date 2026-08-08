@@ -23,3 +23,5 @@ function add(){
     container.appendChild(newDiv);
     document.getElementById(`btn${count}`).addEventListener("click", add);
 }
+
+

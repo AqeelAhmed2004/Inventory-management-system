@@ -1,9 +1,14 @@
 <!DOCTYPE html>
 <html>
-    <header>
+    <head>
         <title>Bill Form</title>
-    </header>
+         <link rel="stylesheet" href="{{ url_for('static', filename='bill.css') }}">
+    </head>
     <body>
+        <div class= "header">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="App Logo">
+            <h1>Bill Payment</h1>
+        </div>
         <div class = "table">
             <table>
                 <tr>
@@ -25,10 +30,33 @@
         </table>
         </div>
         <div class = "total_bill">
-            <p class = "total">{{total_bill}}</p>
+            <h2>Total Bill</h2>
+            <h2 class = "total">{{total_bill}}</h2>
         </div>
-        <div class = btn>
-            <a href = "#">Confirm Payment</a>
-            <a href = "#">Add to Khata</a>
+        <div class = "btn">
+            <a href = "{{url_for('Payment')}}">Confirm Payment</a>
+            <button id="khata_btn" class="khata_btn">Add to Khata</button>
+        </div>
+        <div id = "khata_section" style = "display : none;">
+            <fieldset class = "fieldset">
+                <legend>Khata Members</legend>
+                <form action="/khata" method="post" id="form">
+                <lable>Khata Name :</label>
+                <Select name = "khata_name_drop_down">
+                <option value ="">Select Name</option>
+                {%for name in khata_name%}
+                <option value = {{name[0]}}>{{name[0]}}</option>
+                {%endfor%}
+                </select><br>
+                <label>Enter Khata Member Name(for new members) :</label>
+                <input type="text" name = "khata_name_text" placeholder = "new member (if any)"><br>
+                <label>Khata Bill :</label>
+                <input type = "number" name = "total_bill" value={{total_bill}} readonly><br>
+                <button type= "submit" class="submit">Submit</button>
+                <form>
+            </fieldset>
+        </div>
+
+        <script src="{{ url_for('static', filename='bill.js') }}" defer></script>
     </body>
 </html>

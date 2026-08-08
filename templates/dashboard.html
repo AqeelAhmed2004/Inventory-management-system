@@ -31,7 +31,19 @@
                 {%endfor%}
                 </table>
             </div>
-            <div class = "sales-table">
+            <div class = "khata-table">
+                <table>
+                    <tr>
+                        <th>Khata Members Name</td>
+                        <th>Khata Bill</tdh
+                    </tr>
+                        {%for member in khata%}
+                       <tr> 
+                        <td> {{member[0]}} </td>
+                        <td>{{member[1]}}</td>
+                       </tr>
+                        {% endfor %}
+                </table>
             </div>
         <div>
         <div class="right">
