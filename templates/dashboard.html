@@ -2,50 +2,65 @@
 <html>
 <header>
     <title>Dashboard</title>
-    <link href="{{url_for("static", filename="Dashboard.css")}}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
 </header>
 <body>
     <div class="heading">
-        <h1>Dashboard</h1>
-        <p>Provide Basic Insights About Product</p>
+        <div class = "logo">
+            <img src = "{{url_for("static", filename = 'images/dashboard.png')}}">
+        </div>
+        <div class = "head">
+            <h1>Dashboard</h1>
+            <p>Provide Basic Insights About Product</p>
+        </div>
     </div>
-    <div class="left">
-        <div class ="table">
-            <div class="product-table">
-                <table>
-                    <tr>
-                        <th>Product ID</th>
-                        <th>Product Name</th>
-                        <th>Product Category</th>
-                        <th>Product Price</th>
-                        <th>Product Quantity</th>
-                    </tr>
+    <div class="l_r">
+        <div class="left">
+            <div class ="table">
+                <div class="product-table">
+                    <table>
+                        <tr>
+                            <th>Product ID</th>
+                            <th>Product Name</th>
+                            <th>Product Category</th>
+                            <th>Product Price</th>
+                            <th>Product Quantity</th>
+                        </tr>
                     {% for product in table%}
-                    <tr>
-                        <td>{{product[0]}}</td>
-                        <td>{{product[1]}}</td>
-                        <td>{{product[2]}}</td>
-                        <td>{{product[3]}}</td>
-                        <td>{{product[4]}}</td>
-                    </tr>
-                {%endfor%}
-                </table>
+                        <tr>
+                            <td>{{product[0]}}</td>
+                            <td>{{product[1]}}</td>
+                            <td>{{product[2]}}</td>
+                            <td>{{product[3]}}</td>
+                            <td>{{product[4]}}</td>
+                        </tr>
+                    {%endfor%}
+                    </table>
+                </div>
+                <div class = "khata-table">
+                    <table>
+                        <tr>
+                            <th>Khata Members Name</td>
+                            <th>Khata Bill</tdh
+                        </tr>
+                            {%for member in khata%}
+                                <tr> 
+                                    <td> {{member[0]}} </td>
+                                    <td>{{member[1]}}</td>
+                                </tr>
+                            {% endfor %}
+                    </table>
+                </div>
+                <div class = "sale_table">
+                    <h3 class="ten">Last 10 Sales :</h3>
+                        {% for s in sales_grid[-10:]%}
+                        <div class = "Sale-grid">
+                        <h3>{{s[0]}}</h3>
+                        </div>
+                        {%endfor%}
+                </div>
             </div>
-            <div class = "khata-table">
-                <table>
-                    <tr>
-                        <th>Khata Members Name</td>
-                        <th>Khata Bill</tdh
-                    </tr>
-                        {%for member in khata%}
-                       <tr> 
-                        <td> {{member[0]}} </td>
-                        <td>{{member[1]}}</td>
-                       </tr>
-                        {% endfor %}
-                </table>
-            </div>
-        <div>
+        </div>
         <div class="right">
             <div class="graph">
                 <div class ="graph1">
@@ -56,8 +71,24 @@
             <h3>Information boxes</h3>
             <div class = grid>
                 <div class = "right-grid">
+                    <div class = "box">
+                        <h2>Categories Count</h2>
+                        <h2>{{Category[0]}}</h2>
+                    </div> 
+                    <div class = "box">
+                        <h2>Total Shop items Price</h2>
+                        <h2>{{total_price[0]}}</h2>
+                    </div>
                 </div>
                 <div class="left-grid">
+                    <div class = "box">
+                        <h2>Products Count</h2>
+                        <h2>{{product_count[0]}}</h2>
+                    </div>
+                    <div class = "box">
+                        <h2>Last 10 sales average</h2>
+                        <h2>{{average[0]}}</h2>
+                    </div>
                 </div>
             </div>
         </div>

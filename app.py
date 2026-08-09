@@ -13,7 +13,7 @@ db = mysql.connector.connect(
     )
 if db.is_connected():
     print("database connect successfully")
-curser = db.cursor()
+curser = db.cursor(buffered=True)
 
 # functions 
 def product_Form():
@@ -51,6 +51,35 @@ def khata_table():
     curser.execute("select * from khata_table;")
     Result = curser.fetchall()
     return Result
+def  sales_update(sale):
+    query = "Insert into sales values (%s);"
+    curser.execute(query, (sale,))
+    db.commit()
+    
+def sale_average():
+    curser.execute("select avg(sales) from sales;")
+    result = curser.fetchone()
+    return result
+def sales_table():
+    query  = "select * from sales;"
+    curser.execute(query)
+    result = curser.fetchall()
+    return result
+def category():
+    query = "select count(distinct product_category) from product;"
+    curser.execute(query)
+    result = curser.fetchone()
+    return result
+def  product_counting():
+    query = "select count(distinct product_name) from product;"
+    curser.execute(query)
+    result = curser.fetchone()
+    return result
+def total_pricing():
+    query = "select sum(p.product_price * i.product_quantity) from product as p join inventory as i on p.product_id = i.product_id;"
+    curser.execute(query)
+    result = curser.fetchone()
+    return result
     
     
 # Routes
@@ -87,8 +116,8 @@ def form():
         id = product[0]
         quantity = product[1]
         update_db(id, quantity)
-            
         
+    sales_update(total_bill_price)
     return render_template("bill.html", table = Bill_table, total_bill = total_bill_price, khata_name = khata_name)
 @app.route("/payment_done")
 def Payment():
@@ -104,6 +133,7 @@ def khata_form():
         khata_add(name_exist, total_bill)
     else:
         new_khata_add(name_new, total_bill)
+    
     products = product_Form()
     return render_template("home.html", products = products)
 
@@ -112,7 +142,13 @@ def khata_form():
 def Dashboard():
     product_table = join_table()
     khata_member_table = khata_table()
-    return render_template("dashboard.html", table = product_table, khata = khata_member_table)
+    sales_average = sale_average()
+    sale_grid = sales_table()
+    category_count = category()
+    product_count = product_counting()
+    total_price = total_pricing()
+    return render_template("dashboard.html", table = product_table, khata = khata_member_table, average = sales_average,
+                           sales_grid = sale_grid, Category = category_count, product_count = product_count, total_price=total_price)
     
 
 app.run(debug=True)
