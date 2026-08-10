@@ -25,7 +25,7 @@ def product_Form():
     return products
 def join_table():
     curser.execute("""select product.product_id, product.product_name, product.product_category,
-               product.product_price , inventory.product_quantity from product inner join inventory 
+               product.product_price , inventory.product_quantity from product left join inventory 
                on product.product_id = inventory.product_id;""")
     dashboard = curser.fetchall()
     return dashboard
@@ -100,8 +100,31 @@ def add_product_in_db(id, name, cat, price):
     query = "insert into product values (%s, %s, %s, %s);"
     curser.execute(query, (id, name, cat, price))
     db.commit()
-    
-    
+def add_quantity_in_db(id, quantity):
+    query = "UPDATE inventory SET product_quantity = product_quantity + %s WHERE product_id = %s"
+    curser.execute(query, (quantity, id))
+
+    if curser.rowcount == 0:
+        query = "INSERT INTO inventory (product_id, product_quantity)VALUES (%s, %s)"
+        curser.execute(query, (id, quantity))
+
+    db.commit()
+def del_prod(product_id):
+    query_inventory = "delete from inventory where product_id = %s;"
+    curser.execute(query_inventory, (product_id,))
+    query_product = "delete from product where product_id = %s;"
+    curser.execute(query_product,(product_id,))
+    db.commit
+def khata_members():
+    query = "select * from khata_table;"
+    curser.execute(query)
+    result = curser.fetchall()
+    return result
+def khata_payment(name, price):
+    query = "update khata_table set price=price-%s where name = %s;"
+    curser.execute(query, (price, name))
+    db.commit()
+
 # Routes
 @app.route("/")
 def home():
@@ -176,20 +199,43 @@ def productmanagement():
     products = product_Form()
     return render_template("product_management.html", products = products)
     
-@app.route("/productadd")
+@app.route("/productadd", methods = ["POST"])
 def product_addition():
-    id = request.form.get("id")
+    id = int(request.form.get("id"))
     name = request.form.get("name")
     category = request.form.get("cat")
-    price = request.form.get("price")
+    price = int(request.form.get("price"))
     add_product_in_db(id, name, category, price)
     products = product_Form()
     return render_template("product_management.html", products = products)
 
-@app.route('/quantity')
+@app.route("/quantity", methods = ["POST"])
 def quantity_add():
+    id = int(request.form.get("product_id"))
+    quantity = int(request.form.get("quantity"))
+    add_quantity_in_db(id, quantity)
     products = product_Form()
     return render_template("product_management.html", products = products)
 
+@app.route('/delproduct', methods=["POST"])
+def delproduct_fun():
+    product_id = int(request.form.get("product_id"))
+    del_prod(product_id)
+    products = product_Form()
+    return render_template("product_management.html", products = products)
+
+@app.route("/khatamanagement")
+def khatamanagement():
+    members = khata_members()
+    return render_template("khata_management.html", khata_members = members)
+
+@app.route("/khatapayment", methods =["POST"])
+def khatapayment():
+    name = request.form.get("member_name")
+    price = int(request.form.get("price"))
+    khata_payment(name, price)
+
+    members = khata_members()
+    return render_template("khata_management.html", khata_members = members)
 app.run(debug=True)
 

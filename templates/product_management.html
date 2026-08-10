@@ -5,7 +5,7 @@
     </head>
     <body>
         <div class = "header">
-             <img src = "{{url_for("static", filename = 'images/')}}">
+             <img src = "{{url_for("static", filename = 'images/product.png')}}">
             <h1>Product Management</h1>
         </div>
         <div class = "main">
@@ -35,7 +35,7 @@
                                 <option value= {{product[0]}}>{{product[1]}}</option>
                             {%endfor%}
                         </select><br>
-                        <input type = "number" class = "quantity" placeholder = "Enter Product Quantity" min = 1 required><br>
+                        <input type = "number" name = "quantity" placeholder = "Enter Product Quantity" min = 1 required><br>
                         <button type = "submit">ADD QUANTITY</button>
                    </form>
 

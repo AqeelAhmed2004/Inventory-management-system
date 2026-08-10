@@ -11,26 +11,43 @@
         <div class = "main">
             <div class="form">
                 <div class = "form-head">
-
+                    <h4>ADD KHATA MEMBER FORM</h4>
                 </div>
                 <div class = "form-body">
-
+ 
                 </div>
             </div>
             <div class="form">
                 <div class = "form-head">
-
+                    <h4>KHATA PAYMENT FORM</h4>
                 </div>
                 <div class = "form-body">
-
+                   <form action = "/khatapayment" method = "post">
+                        <select name = "member_name" required>
+                            <option value = "">Select Khata-Member Name</option>
+                            {%for member in khata_members%}
+                                <option value= {{member[0]}}>{{member[0]}}</option>
+                            {%endfor%}
+                        </select><br>
+                        <input type="number" name="price" placeholder = "Enter KHATA-MEMBER NAME" min = 0 required><br>
+                        <button type = "submit">ADD PAYMENT</button>
+                   </form>
                 </div>
             </div>
             <div class="form">
                 <div class = "form-head">
-
+                    <h4>DELETE KHATA MEMBER FORM</h4>
                 </div>
                 <div class = "form-body">
-
+                    <form action = "/delkhata" method = "post">
+                        <select name = "khataname" required>
+                            <option value = "">Select Product Name</option>
+                            {%for member in khata_members%}
+                                <option value= {{member[0]}}>{{member[0]}}</option>
+                            {%endfor%}
+                        </select><br>
+                        <button type = "submit">DELETE KHATA</button>
+                   </form>
                 </div>
             </div>
         </div>
