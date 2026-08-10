@@ -1,6 +1,9 @@
 from flask import Flask, render_template, request
 import mysql.connector
 import ast
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
 
 app = Flask(__name__)
 
@@ -80,6 +83,23 @@ def total_pricing():
     curser.execute(query)
     result = curser.fetchone()
     return result
+def bar_graph():
+    sale = sales_table()
+    sales = []
+    # Get last 10 sales
+    for i in sale[-10:]:
+        sales.append(i[0])
+    print(sales)
+    num = [10, 9, 8, 7, 6, 5, 4, 3, 2, 1]
+    plt.bar(num, sales, color  = "purple", width=0.4)
+    plt.xlabel("Last 10 Sales")
+    plt.ylabel("Sales")
+    plt.savefig("static/images/graphs/image1.png")
+    plt.close()
+    
+    
+    
+    
     
     
 # Routes
@@ -147,6 +167,7 @@ def Dashboard():
     category_count = category()
     product_count = product_counting()
     total_price = total_pricing()
+    bar_graph()
     return render_template("dashboard.html", table = product_table, khata = khata_member_table, average = sales_average,
                            sales_grid = sale_grid, Category = category_count, product_count = product_count, total_price=total_price)
     

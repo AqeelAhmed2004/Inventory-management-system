@@ -62,31 +62,34 @@
             </div>
         </div>
         <div class="right">
-            <div class="graph">
+            <div class="graph_all">
+                <h5 class = "graph-heading">GRAPH SECTION</h5>
                 <div class ="graph1">
+                    <p class = "graph_head">LAST 10 SALES GRAPH</p>
+                    <img class ="graph" src = "{{url_for("static", filename = 'images/graphs/image1.png')}}">
                 </div>
                 <div class="graph2">
                 </div>
             </div>
-            <h3>Information boxes</h3>
+            <h3 class = "info">INFORMATION BOXES</h3>
             <div class = grid>
                 <div class = "right-grid">
                     <div class = "box">
-                        <h2>Categories Count</h2>
+                        <h2>CATEGORY COUNT</h2>
                         <h2>{{Category[0]}}</h2>
                     </div> 
                     <div class = "box">
-                        <h2>Total Shop items Price</h2>
+                        <h2>TOTAL SHOP ITEM PRICES</h2>
                         <h2>{{total_price[0]}}</h2>
                     </div>
                 </div>
                 <div class="left-grid">
                     <div class = "box">
-                        <h2>Products Count</h2>
+                        <h2>PRODUCTS COUNTS</h2>
                         <h2>{{product_count[0]}}</h2>
                     </div>
                     <div class = "box">
-                        <h2>Last 10 sales average</h2>
+                        <h2>TOTAL SALES AVERAGE</h2>
                         <h2>{{average[0]}}</h2>
                     </div>
                 </div>
