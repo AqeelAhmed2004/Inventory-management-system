@@ -9,28 +9,52 @@
             <h1>Product Management</h1>
         </div>
         <div class = "main">
-            <div class="form1">
+            <div class="form">
                 <div class = "form-head">
-
+                    <h4>ADD PRODUCT FORM</h4>
                 </div>
                 <div class = "form-body">
+                    <form action = "/productadd" method = "post">
+                        <input type = "number" name = "id" placeholder = "ID" min = "1" required><br>
+                        <input type = "text" name = "name" placeholder = "Enter Product Name" required><br>
+                        <input type = "text" name = "cat" placeholder = "Enter Product Category" required><br>
+                        <input type = "number" name = "price" placeholder = "Enter product price" required><br>
+                        <button type = "submit"> ADD ITEM</button>
+                    </form>
+                </div>
+            </div>
+            <div class="form">
+                <div class = "form-head">
+                    <h4>UPDATE PRODUCT QUANTITY FORM</h4>
+                </div>
+                <div class = "form-body">
+                   <form action = "/quantity" method = "post">
+                        <select name = "product_id" required>
+                            <option value = "">Select Product Name</option>
+                            {%for product in products%}
+                                <option value= {{product[0]}}>{{product[1]}}</option>
+                            {%endfor%}
+                        </select><br>
+                        <input type = "number" class = "quantity" placeholder = "Enter Product Quantity" min = 1 required><br>
+                        <button type = "submit">ADD QUANTITY</button>
+                   </form>
 
                 </div>
             </div>
-            <div class="form2">
+            <div class="form">
                 <div class = "form-head">
-
+                    <h4>DELETE PRODUCT FORM</h4>
                 </div>
                 <div class = "form-body">
-
-                </div>
-            </div>
-            <div class="form3">
-                <div class = "form-head">
-
-                </div>
-                <div class = "form-body">
-
+                   <form action = "/delproduct" method = "post">
+                        <select name = "product_id" required>
+                            <option value = "">Select Product Name</option>
+                            {%for product in products%}
+                                <option value= {{product[0]}}>{{product[1]}}</option>
+                            {%endfor%}
+                        </select><br>
+                        <button type = "submit">DELETE PRODUCT</button>
+                   </form>
                 </div>
             </div>
         </div>

@@ -96,10 +96,10 @@ def bar_graph():
     plt.ylabel("Sales")
     plt.savefig("static/images/graphs/image1.png")
     plt.close()
-    
-    
-    
-    
+def add_product_in_db(id, name, cat, price):
+    query = "insert into product values (%s, %s, %s, %s);"
+    curser.execute(query, (id, name, cat, price))
+    db.commit()
     
     
 # Routes
@@ -170,7 +170,26 @@ def Dashboard():
     bar_graph()
     return render_template("dashboard.html", table = product_table, khata = khata_member_table, average = sales_average,
                            sales_grid = sale_grid, Category = category_count, product_count = product_count, total_price=total_price)
+
+@app.route('/productmanagement')
+def productmanagement():
+    products = product_Form()
+    return render_template("product_management.html", products = products)
     
+@app.route("/productadd")
+def product_addition():
+    id = request.form.get("id")
+    name = request.form.get("name")
+    category = request.form.get("cat")
+    price = request.form.get("price")
+    add_product_in_db(id, name, category, price)
+    products = product_Form()
+    return render_template("product_management.html", products = products)
+
+@app.route('/quantity')
+def quantity_add():
+    products = product_Form()
+    return render_template("product_management.html", products = products)
 
 app.run(debug=True)
 
