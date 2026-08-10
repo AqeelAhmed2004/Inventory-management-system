@@ -124,8 +124,16 @@ def khata_payment(name, price):
     query = "update khata_table set price=price-%s where name = %s;"
     curser.execute(query, (price, name))
     db.commit()
+def khatadel(name):
+    query = "delete from khata_table where name = %s;"
+    curser.execute(query, (name,))
+    db.commit()
+def khata_addition(name):
+    query = "Insert into khata_table values (%s, 0);"
+    curser.execute(query, (name,))
+    db.commit
 
-# Routes
+# Routes 
 @app.route("/")
 def home():
     products = product_Form()
@@ -235,6 +243,20 @@ def khatapayment():
     price = int(request.form.get("price"))
     khata_payment(name, price)
 
+    members = khata_members()
+    return render_template("khata_management.html", khata_members = members)
+
+@app.route("/delkhata", methods = ["POST"])
+def delkhata():
+    name = request.form.get("khataname")
+    khatadel(name)
+    members = khata_members()
+    return render_template("khata_management.html", khata_members = members)
+
+@app.route('/addkhata', methods = ["POST"])
+def addkhata():
+    name = request.form.get("name")
+    khata_addition(name)
     members = khata_members()
     return render_template("khata_management.html", khata_members = members)
 app.run(debug=True)
