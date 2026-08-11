@@ -173,6 +173,7 @@ def form():
 @app.route("/payment_done")
 def Payment():
     products = product_Form()
+    
     return render_template("home.html", products=products)
 
 @app.route("/khata", methods =  ["POST"])
