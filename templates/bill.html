@@ -16,22 +16,28 @@
                     <th>Product Name</th>
                     <th>Price</th>
                     <th>Product Quantity</th>
-                    <th>Total Price</th>
+                    <th>Total Price Each Product</th>
                 </tr>
             {% for row in table %}
             <tr>
                 <td>{{row["id"]}}</td>
                 <td>{{row["name"]}}</td>
-                <td>{{row["price"]}}</td>
+                <td>{{row["selling_price"]}}</td>
                 <td>{{row["quantity"]}}</td>
-                <td>{{row["total_price"]}}</td>
+                <td>{{row["total_price_each"]}}</td>
             </tr>
             {% endfor %}
         </table>
         </div>
-        <div class = "total_bill">
-            <h2>Total Bill</h2>
-            <h2 class = "total">{{total_bill}}</h2>
+        <div class= "output">
+        <div class = "box_p">
+            <h4>Total Profit</h4>
+            <h4>{{total_profit}}</h4>
+        </div>
+        <div class = "box_b">
+            <h4>Total Bill</h4>
+            <h4>{{total_bill}}</h4>
+        </div>
         </div>
         <div class = "btn">
             <a href = "{{url_for('Payment')}}">Confirm Payment</a>

@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, session
 import mysql.connector
 import ast
 import matplotlib
@@ -6,7 +6,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 app = Flask(__name__)
-
+app.secret_key = "my-secret-key"
 #DataBase Connection
 db = mysql.connector.connect(
         host = "localhost",
@@ -33,8 +33,8 @@ def update_db(id, quantity):
     query = "update inventory set product_quantity=product_quantity-%s where product_id = %s"
     curser.execute(query, (quantity, id))
     db.commit()
-def name_price_fun(id):
-    query = "Select product_name, product_price from product where product_id = %s"
+def name_selling_purchasing_fun(id):
+    query = "Select product_name, product_selling_price, product_purchase_price from product where product_id = %s"
     curser.execute(query, (id,))
     result = curser.fetchone()
     return result
@@ -144,36 +144,43 @@ def form():
     products = request.form.getlist("product_name")
     quantity = request.form.getlist("quantity") #it return strings not integer in list
     id_quantity = list(zip(products, quantity))
-    
+    session["id_quantity"] = id_quantity
     Bill_table = []
     for product in id_quantity:
         id = product[0]
         quantity = product[1]
-        name_price = name_price_fun(id)
-        product_name, product_price = name_price
+        name_price = name_selling_purchasing_fun(id)
+        product_name, selling_price, purchasing_price = name_price
         Bill_table.append({
             "id" : id,
             "name" : product_name,
-            "price": product_price,
+            "selling_price": selling_price,
+            "purchasing_price": purchasing_price,
             "quantity" : quantity,
-            "total_price" : int(quantity) * product_price 
+            "total_price_each" : int(quantity) * selling_price,
+            "total_purchasing_each" : int(quantity) * purchasing_price 
         })
-        total_bill_price = 0
-        for product_detail in Bill_table:
-            total_bill_price = total_bill_price + int(product_detail["total_price"])
-        khata_name = khata()
+    total_bill_price = 0
+    for product_detail in Bill_table:
+        total_bill_price = total_bill_price + int(product_detail["total_price_each"])
         
+    total_purchasing_amount = 0
+    for product_detail in Bill_table:
+        total_purchasing_amount = total_purchasing_amount + int(product_detail["total_purchasing_each"])
+    khata_name = khata()
+    total_profit = total_bill_price - total_purchasing_amount
+
+    return render_template("bill.html", table = Bill_table, total_bill = total_bill_price, total_profit = total_profit, khata_name = khata_name)
+@app.route("/payment_done")
+def Payment():
+    products = product_Form()
+    id_quantity = session.get("id_quantity")
     for product in id_quantity:
         id = product[0]
         quantity = product[1]
         update_db(id, quantity)
-        
-    sales_update(total_bill_price)
-    return render_template("bill.html", table = Bill_table, total_bill = total_bill_price, khata_name = khata_name)
-@app.route("/payment_done")
-def Payment():
-    products = product_Form()
-    
+    sales_update(id)
+
     return render_template("home.html", products=products)
 
 @app.route("/khata", methods =  ["POST"])
@@ -185,7 +192,11 @@ def khata_form():
         khata_add(name_exist, total_bill)
     else:
         new_khata_add(name_new, total_bill)
-    
+    id_quantity = session.get("id_quantity")
+    for product in id_quantity:
+        id = product[0]
+        quantity = product[1]
+        update_db(id, quantity)
     products = product_Form()
     return render_template("home.html", products = products)
 

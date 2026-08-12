@@ -6,6 +6,9 @@
     </head>
     <body>
     <div class = "hero">
+            <div class = "nav">
+                <a href="{{ url_for('Dashboard') }}">Dashboard</a>
+            </div>
             <div class="content">
             <h1>Inventory Management System</h1>
             <p>The Inventory Management System is developed for shop owners to efficiently manage inventory
@@ -36,7 +39,6 @@
         <nav>
             <p>Navigate to Other Sections of the Application</p>
             <div class="navigate">
-                <a href="{{ url_for('Dashboard') }}">Dashboard</a>
                 <a href="{{url_for('productmanagement')}}">Product-Management</a>
                 <a href="{{url_for('khatamanagement')}}">Khata-Management</a>
             </div>

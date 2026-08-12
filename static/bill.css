@@ -17,7 +17,7 @@
 
 .table{
     text-align: center;
-    margin-left:350px;
+    margin-left:300px;
     margin-bottom: 20px;
 }
 table{
@@ -43,19 +43,32 @@ td{
     text-align: center;
     padding: 10px;
 }
-.total_bill{
-    border : 2px solid whitesmoke;
-    text-align: center;
+.output{
+    display: flex;
+    margin-left: 660px;
+}
+.box_p{
     background-color: rgb(48, 25, 52);
     color: rgb(230, 230, 250);
-    margin-left: 750px;
-    margin-right: 375px;
-    margin-bottom: 50px;
-
+    margin-right :  45px;
+    margin-bottom: 30px;
+    padding : 10px;
+    text-align: center;
+    font-weight: bolder;
+    border-radius: 15px;
+    font-size: 20px;
 }
-.total_bill h2{
-    font-size: large;
-    font-family: Arial, Helvetica, sans-serif;
+.box_b{
+    background-color: rgb(48, 25, 52);
+    color: rgb(230, 230, 250);
+    margin-right :  45px;
+    margin-bottom: 30px;
+    padding-left: 19px;
+    padding-right: 19px;
+    text-align: center;
+    font-weight: bolder;
+    border-radius: 15px;
+    font-size: 20px;
 }
 .btn{
     display: flex;
