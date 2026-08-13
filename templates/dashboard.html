@@ -20,14 +20,14 @@
     <div class="l_r">
         <div class="left">
             <div class ="table">
-                <div class="product_hide">
+                <div class="product_hide" id = "product_hide">
                     <img src = "{{url_for("static", filename = 'images/table.png')}}">
                     <div class = "hidden_text">
-                        <button type="submit" id="product_hide">Click</button>
+                        <button type="submit" id="product_hide_p">Click</button>
                         <p>Click it for Product Table</p>
                     </div>
                 </div>
-                <div class="product-table" style = "display : none;">
+                <div class="product-table" id = "product_table_product" style = "display : none;">
                     <form action="/search"  method = "post">
                         <div class = "searchbar">
                             <input type="text" placeholder = "search product" name="product">
@@ -54,14 +54,14 @@
                     {%endfor%}
                     </table>
                 </div>
-                <div class="product_hide">
+                <div class="product_hide" id = "khata_hide">
                     <img src = "{{url_for("static", filename = 'images/table.png')}}">
                     <div class = "hidden_text">
-                        <button type="submit" id="product_hide">Click</button>
+                        <button type="submit" id="khata_hide_k">Click</button>
                         <p>Click it for Khata Member Table</p>
                     </div>
                 </div>
-                <div class = "khata-table" style = "display : none;">
+                <div class = "khata-table" id = "product_table_khata" style = "display : none;">
                     <form action="/search"  method = "post">
                         <div class = "searchbar">
                             <input type="text" placeholder = "search khata-member" name = "khata">
@@ -127,5 +127,6 @@
             </div>
         </div>
     </div>
+    <script src="{{ url_for('static', filename='dashboard.js') }}" defer></script>
 </body>
 </html>

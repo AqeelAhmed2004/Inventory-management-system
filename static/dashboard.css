@@ -97,6 +97,7 @@ th{
     margin-right : 350px;
     background-color: rgb(230, 230, 250);
     margin-bottom: 20px;
+    width: 265px;
 }
 .box{
     border : 1px solid rgb(48, 25, 52);
@@ -173,4 +174,25 @@ th{
 }
 .back{
     margin-top: 40px;
+}
+.searchbar input{
+    border-radius: 6px;
+}
+.searchbar a{
+    border-radius: 15px;
+    background-color: rgb(48, 25, 52);
+    color: rgb(230, 230, 250);
+    padding: 3px;
+    text-decoration: none;
+}
+.searchbar a:hover{
+    background-color: rgb(128, 0, 128);
+}
+.searchbar button{
+    background-color: rgb(48, 25, 52);
+    color: rgb(230, 230, 250);
+    padding : 3px;
+}
+.searchbar button:hover{
+    background-color: rgb(128, 0, 128);
 }
