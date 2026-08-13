@@ -23,12 +23,21 @@ def product_Form():
     curser.execute("Select product_id, product_name from product;")
     products = curser.fetchall()
     return products
+
 def join_table():
-    curser.execute("""select product.product_id, product.product_name, product.product_category,
-               product.product_price , inventory.product_quantity from product left join inventory 
+    curser.execute("""select product.product_id, product.product_name, product.product_category, product.product_purchase_price,
+               product.product_selling_price , inventory.product_quantity from product left join inventory 
                on product.product_id = inventory.product_id;""")
     dashboard = curser.fetchall()
     return dashboard
+
+def search_product(product):
+    curser.execute("""select product.product_id, product.product_name, product.product_category,product.product_purchase_price,
+               product.product_selling_price , inventory.product_quantity from product left join inventory 
+               on product.product_id = inventory.product_id where product.product_name like %s;""",("%" + product + "%",))
+    dashboard = curser.fetchall()
+    return dashboard
+
 def update_db(id, quantity):
     query = "update inventory set product_quantity=product_quantity-%s where product_id = %s"
     curser.execute(query, (quantity, id))
@@ -54,11 +63,18 @@ def khata_table():
     curser.execute("select * from khata_table;")
     Result = curser.fetchall()
     return Result
+def search_khata(khata):
+    curser.execute("select * from khata_table where name like %s;", ("%" +khata+ "%",))
+    Result = curser.fetchall()
+    return Result
 def  sales_update(sale):
-    query = "Insert into sales values (%s);"
+    query = "Insert into sales values (%s, DEFAULT);"
     curser.execute(query, (sale,))
     db.commit()
-    
+def profit_update(profit):
+    query = "Insert into profit values (%s, DEFAULT);"
+    curser.execute(query, (profit,))
+    db.commit()
 def sale_average():
     curser.execute("select avg(sales) from sales;")
     result = curser.fetchone()
@@ -79,7 +95,7 @@ def  product_counting():
     result = curser.fetchone()
     return result
 def total_pricing():
-    query = "select sum(p.product_price * i.product_quantity) from product as p join inventory as i on p.product_id = i.product_id;"
+    query = "select sum(p.product_selling_price * i.product_quantity) from product as p join inventory as i on p.product_id = i.product_id;"
     curser.execute(query)
     result = curser.fetchone()
     return result
@@ -163,14 +179,16 @@ def form():
     total_bill_price = 0
     for product_detail in Bill_table:
         total_bill_price = total_bill_price + int(product_detail["total_price_each"])
-        
+    session["total_bill_price"] = total_bill_price
     total_purchasing_amount = 0
     for product_detail in Bill_table:
         total_purchasing_amount = total_purchasing_amount + int(product_detail["total_purchasing_each"])
+    session["total_purchasing_amount"] = total_purchasing_amount
     khata_name = khata()
     total_profit = total_bill_price - total_purchasing_amount
 
     return render_template("bill.html", table = Bill_table, total_bill = total_bill_price, total_profit = total_profit, khata_name = khata_name)
+
 @app.route("/payment_done")
 def Payment():
     products = product_Form()
@@ -179,8 +197,10 @@ def Payment():
         id = product[0]
         quantity = product[1]
         update_db(id, quantity)
-    sales_update(id)
-
+    sale = session.get("total_bill_price")
+    sales_update(sale)
+    profit = session.get("total_purchasing_amount")
+    profit_update(profit)
     return render_template("home.html", products=products)
 
 @app.route("/khata", methods =  ["POST"])
@@ -197,6 +217,10 @@ def khata_form():
         id = product[0]
         quantity = product[1]
         update_db(id, quantity)
+    sale = session.get("total_bill_price")
+    sales_update(sale)
+    profit = session.get("total_purchasing_amount")
+    profit_update(profit)
     products = product_Form()
     return render_template("home.html", products = products)
 
@@ -213,6 +237,29 @@ def Dashboard():
     bar_graph()
     return render_template("dashboard.html", table = product_table, khata = khata_member_table, average = sales_average,
                            sales_grid = sale_grid, Category = category_count, product_count = product_count, total_price=total_price)
+    
+@app.route('/search', methods =["POST"])
+def search():
+    product = request.form.get("product")
+    khata = request.form.get("khata")
+    product_table =join_table()
+    khata_member_table = khata_table()
+    sales_average = sale_average()
+    sale_grid = sales_table()
+    category_count = category()
+    product_count = product_counting()
+    total_price = total_pricing()
+    if product:
+        result = search_product(product)
+        return render_template("dashboard.html", table = result, khata = khata_member_table, average = sales_average,
+                        sales_grid = sale_grid, Category = category_count, product_count = product_count, total_price=total_price)
+    elif khata:
+        result=search_khata(khata)
+        return render_template("dashboard.html", table = product_table, khata = result, average = sales_average,
+                        sales_grid = sale_grid, Category = category_count, product_count = product_count, total_price=total_price)
+    else:
+        return render_template("dashboard.html", table = product_table, khata = khata_member_table, average = sales_average,
+                               sales_grid = sale_grid, Category = category_count, product_count = product_count, total_price=total_price)
 
 @app.route('/productmanagement')
 def productmanagement():

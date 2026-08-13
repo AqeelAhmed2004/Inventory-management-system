@@ -13,11 +13,28 @@
             <h1>Dashboard</h1>
             <p>Provide Basic Insights About Product</p>
         </div>
+        <div class = "back">
+            <a href = "{{url_for("home")}}">Home</a>
+        </div>
     </div>
     <div class="l_r">
         <div class="left">
             <div class ="table">
-                <div class="product-table">
+                <div class="product_hide">
+                    <img src = "{{url_for("static", filename = 'images/table.png')}}">
+                    <div class = "hidden_text">
+                        <button type="submit" id="product_hide">Click</button>
+                        <p>Click it for Product Table</p>
+                    </div>
+                </div>
+                <div class="product-table" style = "display : none;">
+                    <form action="/search"  method = "post">
+                        <div class = "searchbar">
+                            <input type="text" placeholder = "search product" name="product">
+                            <button type="submit">search</button>
+                            <a href = "{{url_for("Dashboard")}}"> reset</a>
+                        </div>
+                    </form>
                     <table>
                         <tr>
                             <th>Product ID</th>
@@ -37,11 +54,25 @@
                     {%endfor%}
                     </table>
                 </div>
-                <div class = "khata-table">
+                <div class="product_hide">
+                    <img src = "{{url_for("static", filename = 'images/table.png')}}">
+                    <div class = "hidden_text">
+                        <button type="submit" id="product_hide">Click</button>
+                        <p>Click it for Khata Member Table</p>
+                    </div>
+                </div>
+                <div class = "khata-table" style = "display : none;">
+                    <form action="/search"  method = "post">
+                        <div class = "searchbar">
+                            <input type="text" placeholder = "search khata-member" name = "khata">
+                            <button type="submit">search</button>
+                            <a href = "{{url_for("Dashboard")}}"> reset</a>
+                        </div>
+                    </form>
                     <table>
                         <tr>
                             <th>Khata Members Name</td>
-                            <th>Khata Bill</tdh
+                            <th>Khata Bill</th>
                         </tr>
                             {%for member in khata%}
                                 <tr> 
