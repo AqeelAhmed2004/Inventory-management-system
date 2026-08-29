@@ -40,7 +40,8 @@
                             <th>Product ID</th>
                             <th>Product Name</th>
                             <th>Product Category</th>
-                            <th>Product Price</th>
+                            <th>Product Purchasing Price</th>
+                            <th>Product Selling Price</th>
                             <th>Product Quantity</th>
                         </tr>
                     {% for product in table%}
@@ -50,6 +51,7 @@
                             <td>{{product[2]}}</td>
                             <td>{{product[3]}}</td>
                             <td>{{product[4]}}</td>
+                            <td>{{product[5]}}</td>
                         </tr>
                     {%endfor%}
                     </table>
@@ -90,6 +92,36 @@
                         </div>
                         {%endfor%}
                 </div>
+                <div class = "Average">
+                    <div class ="average_sales_table">
+                        <table class = "average_sale">
+                            <tr>
+                                <th>Month</th>
+                                <th>Average Sale</th>
+                            </tr>
+                            {%for month in sale_table%}
+                                <tr>
+                                    <td>{{month[0]}}</td>
+                                    <td>{{month[1]}}</td>
+                                </tr>
+                            {%endfor%}
+                        </table>
+                    </div>
+                        <div class="profit_table">
+                        <table class="average_profit">
+                            <tr>
+                                <th>Month</th>
+                                <th>Average Profit</th>
+                            </tr>
+                                {%for profit in profit_table%}
+                                <tr>
+                                    <td>{{profit[0]}}</td>
+                                    <td>{{profit[1]}}</td>
+                                </tr>
+                                {%endfor%}
+                        </table>
+                    </div>
+                </div>
             </div>
         </div>
         <div class="right">
@@ -100,6 +132,8 @@
                     <img class ="graph" src = "{{url_for("static", filename = 'images/graphs/image1.png')}}">
                 </div>
                 <div class="graph2">
+                    <p class = "graph_head">AVERAGE SALES GRAPH</p>
+                    <img class ="graph" src = "{{url_for("static", filename = 'images/graphs/image2.png')}}">
                 </div>
             </div>
             <h3 class = "info">INFORMATION BOXES</h3>
@@ -113,6 +147,10 @@
                         <h2>TOTAL SHOP ITEM PRICES</h2>
                         <h2>{{total_price[0]}}</h2>
                     </div>
+                    <div class = "box">
+                        <h2>CURRENT MONTH SALES AVERAGE</h2>
+                        <h2>{{current_sale[1]}}</h2>
+                    </div>
                 </div>
                 <div class="left-grid">
                     <div class = "box">
@@ -122,6 +160,10 @@
                     <div class = "box">
                         <h2>TOTAL SALES AVERAGE</h2>
                         <h2>{{average[0]}}</h2>
+                    </div>
+                    <div class="box">
+                        <h2>CURRENT MONTH PROFIT AVERAGE</h2>
+                        <h2>{{current_profit}}</h2>
                     </div>
                 </div>
             </div>

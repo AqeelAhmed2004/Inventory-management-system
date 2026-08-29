@@ -1,11 +1,31 @@
 from flask import Flask, render_template, request, session
 import mysql.connector
-import ast
+import os
+import sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import webbrowser
+from threading import Timer
 
-app = Flask(__name__)
+
+def resource_path(relative_path):
+    try:
+        base_path  = sys._MEIPASS
+    except Exception:
+        base_path = os.path.abspath(".")
+    return os.path.join(base_path, relative_path)
+
+
+
+app = Flask(
+                __name__,
+                template_folder=resource_path("templates"),
+                static_folder=resource_path("static")
+            )
+
+os.makedirs(resource_path(os.path.join("static", "images", "graphs")), exist_ok=True)
+
 app.secret_key = "my-secret-key"
 #DataBase Connection
 db = mysql.connector.connect(
@@ -25,16 +45,16 @@ def product_Form():
     return products
 
 def join_table():
-    curser.execute("""select product.product_id, product.product_name, product.product_category, product.product_purchase_price,
-               product.product_selling_price , inventory.product_quantity from product left join inventory 
-               on product.product_id = inventory.product_id;""")
+    curser.execute("""select product.product_id, product.product_name, product.product_category, product.product_purchase_price, 
+                product.product_selling_price , inventory.product_quantity from product left join inventory 
+                on product.product_id = inventory.product_id;""")
     dashboard = curser.fetchall()
     return dashboard
 
 def search_product(product):
-    curser.execute("""select product.product_id, product.product_name, product.product_category,product.product_purchase_price,
-               product.product_selling_price , inventory.product_quantity from product left join inventory 
-               on product.product_id = inventory.product_id where product.product_name like %s;""",("%" + product + "%",))
+    curser.execute("""select product.product_id, product.product_name, product.product_category, product.product_purchase_price,
+            product.product_selling_price , inventory.product_quantity from product left join inventory 
+            on product.product_id = inventory.product_id where product.product_name like %s;""",("%" + product + "%",))
     dashboard = curser.fetchall()
     return dashboard
 
@@ -67,7 +87,7 @@ def search_khata(khata):
     curser.execute("select * from khata_table where name like %s;", ("%" +khata+ "%",))
     Result = curser.fetchall()
     return Result
-def  sales_update(sale):
+def sales_update(sale):
     query = "Insert into sales values (%s, DEFAULT);"
     curser.execute(query, (sale,))
     db.commit()
@@ -110,11 +130,28 @@ def bar_graph():
     plt.bar(num, sales, color  = "purple", width=0.4)
     plt.xlabel("Last 10 Sales")
     plt.ylabel("Sales")
-    plt.savefig("static/images/graphs/image1.png")
+    plt.savefig(resource_path(os.path.join("static", "images", "graphs", "image1.png")))
     plt.close()
-def add_product_in_db(id, name, cat, price):
-    query = "insert into product values (%s, %s, %s, %s);"
-    curser.execute(query, (id, name, cat, price))
+
+def sale_Average_graph():
+    month_sale_table = monthsaletable()
+    print(month_sale_table)
+    month =[0]
+    average = [0]
+    for sale in month_sale_table:
+        month.append(sale[0])
+        average.append(int(sale[1]))
+    plt.bar(month, average, color  = "purple", width=0.2)
+    plt.xlabel("Months")
+    plt.ylabel("Sales Average")
+    plt.savefig(resource_path(os.path.join("static", "images", "graphs", "image2.png")))
+    plt.close()
+    
+    
+
+def add_product_in_db(id, name, category, price, purchase_price):
+    query = "insert into product values (%s, %s, %s, %s, %s);"
+    curser.execute(query, (id, name, category, price, purchase_price))
     db.commit()
 def add_quantity_in_db(id, quantity):
     query = "UPDATE inventory SET product_quantity = product_quantity + %s WHERE product_id = %s"
@@ -130,7 +167,7 @@ def del_prod(product_id):
     curser.execute(query_inventory, (product_id,))
     query_product = "delete from product where product_id = %s;"
     curser.execute(query_product,(product_id,))
-    db.commit
+    db.commit()
 def khata_members():
     query = "select * from khata_table;"
     curser.execute(query)
@@ -147,7 +184,50 @@ def khatadel(name):
 def khata_addition(name):
     query = "Insert into khata_table values (%s, 0);"
     curser.execute(query, (name,))
-    db.commit
+    db.commit()
+    
+def monthsale():
+    query = """select month(sale_date), avg(sales) from sales
+               where month(sale_date) = month(curdate()) and sales != 0
+               group by month(sale_date);"""
+    curser.execute(query)
+    result = curser.fetchone()
+    return result
+
+def monthprofit():
+    query = """
+        SELECT AVG(profit)
+        FROM profit
+        WHERE YEAR(profit_date) = YEAR(CURDATE())
+          AND MONTH(profit_date) = MONTH(CURDATE());
+    """
+    curser.execute(query)
+    result = curser.fetchone()
+    return result[0]
+
+def monthprofittable():
+    query = """
+                SELECT MONTH(profit_date), AVG(profit)
+                FROM profit
+                WHERE YEAR(profit_date) = YEAR(CURDATE())
+                GROUP BY MONTH(profit_date)
+                ORDER BY MONTH(profit_date) ASC;
+            """
+    curser.execute(query)
+    result = curser.fetchall()
+    return result
+def monthsaletable():
+    query = """
+                SELECT MONTH(sale_date), AVG(sales)
+                FROM sales
+                WHERE YEAR(sale_date) = YEAR(CURDATE()) and sales != 0
+                GROUP BY MONTH(sale_date)
+                ORDER BY MONTH(sale_date) ASC;
+            """
+    curser.execute(query)
+    result = curser.fetchall()
+    return result
+
 
 # Routes 
 @app.route("/")
@@ -186,8 +266,11 @@ def form():
     session["total_purchasing_amount"] = total_purchasing_amount
     khata_name = khata()
     total_profit = total_bill_price - total_purchasing_amount
+    bill_profit_percentage = 100 - ((total_purchasing_amount/total_bill_price)*100)
+    session["total_profit"] = total_profit
 
-    return render_template("bill.html", table = Bill_table, total_bill = total_bill_price, total_profit = total_profit, khata_name = khata_name)
+    return render_template("bill.html", table = Bill_table, total_bill = total_bill_price, total_profit = total_profit, khata_name = khata_name,
+                           bill_per = int(bill_profit_percentage))
 
 @app.route("/payment_done")
 def Payment():
@@ -199,7 +282,7 @@ def Payment():
         update_db(id, quantity)
     sale = session.get("total_bill_price")
     sales_update(sale)
-    profit = session.get("total_purchasing_amount")
+    profit = session.get("total_profit")
     profit_update(profit)
     return render_template("home.html", products=products)
 
@@ -219,7 +302,7 @@ def khata_form():
         update_db(id, quantity)
     sale = session.get("total_bill_price")
     sales_update(sale)
-    profit = session.get("total_purchasing_amount")
+    profit = session.get("total_profit")
     profit_update(profit)
     products = product_Form()
     return render_template("home.html", products = products)
@@ -235,8 +318,15 @@ def Dashboard():
     product_count = product_counting()
     total_price = total_pricing()
     bar_graph()
+    current_month_sale = monthsale()
+    current_month_profit = monthprofit()
+    month_profit_table = monthprofittable()
+    month_sale_table = monthsaletable()
+    sale_Average_graph()
     return render_template("dashboard.html", table = product_table, khata = khata_member_table, average = sales_average,
-                           sales_grid = sale_grid, Category = category_count, product_count = product_count, total_price=total_price)
+                           sales_grid = sale_grid, Category = category_count, product_count = product_count, total_price=total_price,
+                           month_profit = current_month_profit, month_sale = current_month_sale, current_sale = current_month_sale,
+                           current_profit = current_month_profit, profit_table = month_profit_table, sale_table = month_sale_table)
     
 @app.route('/search', methods =["POST"])
 def search():
@@ -249,17 +339,27 @@ def search():
     category_count = category()
     product_count = product_counting()
     total_price = total_pricing()
+    current_month_sale = monthsale()
+    current_month_profit = monthprofit()
+    month_profit_table = monthprofittable()
+    month_sale_table = monthsaletable()
     if product:
         result = search_product(product)
         return render_template("dashboard.html", table = result, khata = khata_member_table, average = sales_average,
-                        sales_grid = sale_grid, Category = category_count, product_count = product_count, total_price=total_price)
+                           sales_grid = sale_grid, Category = category_count, product_count = product_count, total_price=total_price,
+                           month_profit = current_month_profit, month_sale = current_month_sale, current_sale = current_month_sale,
+                           current_profit = current_month_profit, profit_table = month_profit_table, sale_table = month_sale_table)
     elif khata:
         result=search_khata(khata)
         return render_template("dashboard.html", table = product_table, khata = result, average = sales_average,
-                        sales_grid = sale_grid, Category = category_count, product_count = product_count, total_price=total_price)
+                           sales_grid = sale_grid, Category = category_count, product_count = product_count, total_price=total_price,
+                           month_profit = current_month_profit, month_sale = current_month_sale, current_sale = current_month_sale,
+                           current_profit = current_month_profit, profit_table = month_profit_table, sale_table = month_sale_table)
     else:
         return render_template("dashboard.html", table = product_table, khata = khata_member_table, average = sales_average,
-                               sales_grid = sale_grid, Category = category_count, product_count = product_count, total_price=total_price)
+                           sales_grid = sale_grid, Category = category_count, product_count = product_count, total_price=total_price,
+                           month_profit = current_month_profit, month_sale = current_month_sale, current_sale = current_month_sale,
+                           current_profit = current_month_profit, profit_table = month_profit_table, sale_table = month_sale_table)
 
 @app.route('/productmanagement')
 def productmanagement():
@@ -271,8 +371,9 @@ def product_addition():
     id = int(request.form.get("id"))
     name = request.form.get("name")
     category = request.form.get("cat")
+    purchase_price = request.form.get("pur")
     price = int(request.form.get("price"))
-    add_product_in_db(id, name, category, price)
+    add_product_in_db(id, name, category, price, purchase_price)
     products = product_Form()
     return render_template("product_management.html", products = products)
 
@@ -318,5 +419,10 @@ def addkhata():
     khata_addition(name)
     members = khata_members()
     return render_template("khata_management.html", khata_members = members)
-app.run(debug=True)
+def open_browser():
+    webbrowser.open("http://127.0.0.1:5000")
 
+
+if __name__ == "__main__":
+    Timer(1, open_browser).start()
+    app.run(host="127.0.0.1", port=5000, debug=False)

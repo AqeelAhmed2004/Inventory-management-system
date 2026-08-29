@@ -196,3 +196,19 @@ th{
 .searchbar button:hover{
     background-color: rgb(128, 0, 128);
 }
+.Average{
+    display: flex;
+}
+.average_sale{
+    background-color: rgb(230, 230, 250);
+    border:1px solid rgb(48, 25, 52);
+    margin : 30px;
+    margin-left : 250px;
+    padding: 10px;
+}
+.average_profit{
+    background-color: rgb(230, 230, 250);
+    border : 1px solid rgb(48, 25, 52);
+    margin : 30px;
+    padding : 10px;
+}

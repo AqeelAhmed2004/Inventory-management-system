@@ -45,7 +45,7 @@ td{
 }
 .output{
     display: flex;
-    margin-left: 660px;
+    margin-left: 430px;
 }
 .box_p{
     background-color: rgb(48, 25, 52);
@@ -60,6 +60,18 @@ td{
 }
 .box_b{
     background-color: rgb(48, 25, 52);
+    color: rgb(230, 230, 250);
+    margin-right :  45px;
+    margin-bottom: 30px;
+    padding-left: 19px;
+    padding-right: 19px;
+    text-align: center;
+    font-weight: bolder;
+    border-radius: 15px;
+    font-size: 20px;
+}
+.box_per{
+     background-color: rgb(48, 25, 52);
     color: rgb(230, 230, 250);
     margin-right :  45px;
     margin-bottom: 30px;

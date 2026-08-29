@@ -46,6 +46,8 @@
     color: rgb(230, 230, 250);
     border-radius: 20px;
     margin-top: 20px;
+    margin-right: 30px;
+    margin-left: 15px;
     
 }
 .content a:hover{
@@ -139,4 +141,33 @@ footer nav p{
 .submit:hover{
     background-color: rgb(230, 230, 250);
     color:rgb(48, 25, 52);
+}
+.login_form{
+    background-color: rgb(230, 230, 250);
+    padding: 30px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+#username{
+    margin-bottom: 10px;
+    width:250px;
+}
+#password{
+    margin-bottom:10px;
+    width: 250px;
+}
+.admin{
+    font-size: 30px;
+    margin: 20px;
+    font-weight: bolder;
+}
+#login_btn{
+    background-color: rgb(48, 25, 52);
+    background-color: rgb(230, 230, 250);
+    padding: 5px;
+    width : 100px;
+    margin-left: 155px;
+}
+#login_btn:hover{
+    background-color: rgb(128, 0, 128);
 }

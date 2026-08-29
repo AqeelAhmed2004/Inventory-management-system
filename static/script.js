@@ -1,4 +1,4 @@
-const container = document.getElementById("container")
+const container = document.getElementById("container");
 
 let count = 1;
 
